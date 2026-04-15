@@ -1,6 +1,5 @@
 'use client'
 
-import React from 'react'
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Building2, ChevronRight, Coins, Home, LineChart } from 'lucide-react'
@@ -9,66 +8,66 @@ import Image from 'next/image'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { properties } from '@/lib/properties-data'
 
+const steps = [
+  { icon: Home,       title: "Choose a Property",  description: "Browse our curated selection of premium real estate opportunities." },
+  { icon: Coins,      title: "Invest with Crypto",  description: "Use cryptocurrency to purchase fractional ownership in properties." },
+  { icon: LineChart,  title: "Track Performance",   description: "Monitor your investments and returns in real-time through our dashboard." },
+  { icon: Building2,  title: "Grow Your Portfolio", description: "Diversify your investments across multiple properties and locations." },
+]
+
+const footerLinks = [
+  { heading: "Company",   links: ["About", "Careers", "Contact"] },
+  { heading: "Resources", links: ["Blog", "Whitepaper", "FAQ"] },
+  { heading: "Legal",     links: ["Privacy Policy", "Terms of Service"] },
+  { heading: "Connect",   links: ["Twitter", "LinkedIn", "Telegram"] },
+]
+
 export default function Page() {
   return (
-    <div className="min-h-screen bg-[#0B1120] text-gray-100">
-      {/* Hero Section */}
-      <div className="relative bg-[#0B1120] h-[80vh]">
+    <div className="min-h-screen page-bg">
+
+      {/* Hero */}
+      <div className="relative h-[80vh]">
         <HeroCarousel />
-        <div className="relative z-20 h-full">
-          <div className="max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8">
-            <div className="text-center lg:text-left">
-              <h1 className="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl lg:text-7xl">
-                <span className="block">Invest in Real Estate</span>
-                <span className="block text-[#3B82F6]">with Blockchain</span>
-              </h1>
-              <p className="mt-3 text-base text-gray-300 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-                BlockEstate revolutionizes property investment through fractional ownership. 
-                Invest in premium real estate with cryptocurrency, starting from just $100.
-              </p>
-              <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
-                <div className="rounded-md shadow">
-                  <Button size="lg" className="w-full bg-[#3B82F6] hover:bg-[#2563EB] text-white">
-                    Start Investing
-                    <ChevronRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-                <div className="mt-3 sm:mt-0 sm:ml-3">
-                  <Button variant="outline" size="lg" className="w-full bg-white/10 backdrop-blur-sm text-white border-white/20 hover:bg-white/20">
-                    Learn More
-                  </Button>
-                </div>
-              </div>
+        <div className="relative z-20 h-full flex items-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg">
+              <span className="block">Invest in Real Estate</span>
+              <span className="block text-blue-400">with Blockchain</span>
+            </h1>
+            <p className="mt-4 text-gray-200 sm:text-lg md:text-xl max-w-xl sm:mx-auto lg:mx-0 drop-shadow">
+              BlockEstate revolutionizes property investment through fractional ownership.
+              Invest in premium real estate with cryptocurrency, starting from just $100.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:justify-center lg:justify-start">
+              <Button size="lg" className="bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-lg shadow-blue-500/30">
+                Start Investing <ChevronRight className="ml-2 h-4 w-4" />
+              </Button>
+              <Button variant="outline" size="lg" className="bg-white/10 text-white border-white/30 hover:bg-white/20">
+                Learn More
+              </Button>
             </div>
           </div>
         </div>
       </div>
 
       {/* Featured Properties */}
-      <div className="bg-gray-800/50 py-12">
+      <div className="section-alt py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white">Featured Properties</h2>
+          <h2 className="text-3xl font-extrabold dark:text-white text-gray-900">Featured Properties</h2>
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             {properties.map((property) => (
-              <Card key={property.id} className="overflow-hidden bg-gray-700/50 border-gray-600">
-                <Image
-                  src={property.image}
-                  alt={property.title}
-                  width={400}
-                  height={200}
-                  className="w-full h-48 object-cover"
-                />
+              <Card key={property.id} className="overflow-hidden card-bg border">
+                <Image src={property.image} alt={property.title} width={400} height={200} className="w-full h-48 object-cover" />
                 <CardContent className="p-4">
-                  <h3 className="text-lg font-semibold text-white">{property.title}</h3>
-                  <p className="text-sm text-gray-300 mt-1">{property.location}</p>
+                  <h3 className="text-lg font-semibold dark:text-white text-gray-900">{property.title}</h3>
+                  <p className="text-sm dark:text-gray-300 text-gray-600 mt-1">{property.location}</p>
                   <div className="flex justify-between items-center mt-4">
                     <span className="text-[#3B82F6] font-bold">${property.price.toLocaleString()}</span>
-                    <span className="text-[#10B981]">Expected ROI: {property.roi}%</span>
+                    <span className="text-[#10B981] text-sm font-medium">ROI: {property.roi}%</span>
                   </div>
                   <Link href={`/property/${property.id}`}>
-                    <Button className="w-full mt-4 bg-[#3B82F6] hover:bg-[#2563EB] text-white">
-                      View Details
-                    </Button>
+                    <Button className="w-full mt-4 bg-[#3B82F6] hover:bg-[#2563EB] text-white">View Details</Button>
                   </Link>
                 </CardContent>
               </Card>
@@ -77,71 +76,43 @@ export default function Page() {
         </div>
       </div>
 
-      {/* How It Works section */}
-      <div className="bg-[#0B1120] py-12">
+      {/* How It Works */}
+      <div className="page-bg py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white text-center">How It Works</h2>
-          <div className="mt-10">
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { icon: Home, title: "Choose a Property", description: "Browse our curated selection of premium real estate opportunities." },
-                { icon: Coins, title: "Invest with Crypto", description: "Use cryptocurrency to purchase fractional ownership in properties." },
-                { icon: LineChart, title: "Track Performance", description: "Monitor your investments and returns in real-time through our dashboard." },
-                { icon: Building2, title: "Grow Your Portfolio", description: "Diversify your investments across multiple properties and locations." },
-              ].map((step, index) => (
-                <div key={index} className="text-center">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-md bg-[#3B82F6] text-white mx-auto">
-                    <step.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-4 text-lg font-medium text-white">{step.title}</h3>
-                  <p className="mt-2 text-base text-gray-400">{step.description}</p>
+          <h2 className="text-3xl font-extrabold dark:text-white text-gray-900 text-center">How It Works</h2>
+          <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(({ icon: Icon, title, description }) => (
+              <div key={title} className="text-center group">
+                <div className="flex items-center justify-center h-14 w-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white mx-auto shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <Icon className="h-6 w-6" />
                 </div>
-              ))}
-            </div>
+                <h3 className="mt-4 text-lg font-semibold dark:text-white text-gray-900">{title}</h3>
+                <p className="mt-2 text-sm dark:text-gray-400 text-gray-600 leading-relaxed">{description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <footer className="bg-gray-800/50">
+      <footer className="footer-bg border-t dark:border-gray-700 border-indigo-100">
         <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
-            <div>
-              <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Company</h3>
-              <ul className="mt-4 space-y-4">
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">About</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Careers</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Resources</h3>
-              <ul className="mt-4 space-y-4">
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Blog</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Whitepaper</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">FAQ</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
-              <ul className="mt-4 space-y-4">
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Privacy Policy</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Terms of Service</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold text-gray-400 tracking-wider uppercase">Connect</h3>
-              <ul className="mt-4 space-y-4">
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Twitter</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">LinkedIn</Link></li>
-                <li><Link href="#" className="text-base text-gray-300 hover:text-white">Telegram</Link></li>
-              </ul>
-            </div>
+            {footerLinks.map(({ heading, links }) => (
+              <div key={heading}>
+                <h3 className="text-sm font-semibold dark:text-gray-400 text-gray-500 tracking-wider uppercase">{heading}</h3>
+                <ul className="mt-4 space-y-4">
+                  {links.map((label) => (
+                    <li key={label}>
+                      <Link href="#" className="text-base dark:text-gray-300 text-gray-600 hover:text-blue-500 transition-colors">{label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          <div className="mt-8 border-t border-gray-700 pt-8">
-            <p className="text-base text-gray-400 xl:text-center">
-              &copy; 2024 BlockEstate. All rights reserved.
-            </p>
+          <div className="mt-8 border-t dark:border-gray-700 border-indigo-100 pt-8">
+            <p className="text-base dark:text-gray-400 text-gray-500 xl:text-center">&copy; 2024 BlockEstate. All rights reserved.</p>
           </div>
         </div>
       </footer>
